@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json';
+import { safeUrl } from '../lib/utils';
 import '../styles/main.css';
 const { title, description, jsonLd, ogImage } = Astro.props;
 const pageTitle = title ? `${title} — ${site.nameUr}` : site.nameUr;
@@ -31,7 +32,7 @@ const personLd = { '@context':'https://schema.org','@type':'Person', name: site.
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Gulzar&family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd || personLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd || personLd).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')} />
 </head>
 <body>
   <a class="skip-link" href="#main">مواد پر جائیں</a>
@@ -78,10 +79,10 @@ const personLd = { '@context':'https://schema.org','@type':'Person', name: site.
       <div><h3>رابطہ</h3>
         {site.email ? <p><a class="latin" href={`mailto:${site.email}`}>{site.email}</a></p> : <p>ای میل جلد شامل کیا جائے گا۔</p>}
         <ul class="footer-menu">
-          {site.socials.facebook && <li><a href={site.socials.facebook}>Facebook</a></li>}
-          {site.socials.x && <li><a href={site.socials.x}>X</a></li>}
-          {site.socials.youtube && <li><a href={site.socials.youtube}>YouTube</a></li>}
-          {site.socials.whatsapp && <li><a href={site.socials.whatsapp}>WhatsApp</a></li>}
+          {safeUrl(site.socials.facebook) && <li><a href={safeUrl(site.socials.facebook)} rel="noopener noreferrer">Facebook</a></li>}
+          {safeUrl(site.socials.x) && <li><a href={safeUrl(site.socials.x)} rel="noopener noreferrer">X</a></li>}
+          {safeUrl(site.socials.youtube) && <li><a href={safeUrl(site.socials.youtube)} rel="noopener noreferrer">YouTube</a></li>}
+          {safeUrl(site.socials.whatsapp) && <li><a href={safeUrl(site.socials.whatsapp)} rel="noopener noreferrer">WhatsApp</a></li>}
         </ul>
       </div>
     </div>

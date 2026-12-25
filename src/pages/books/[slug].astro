@@ -5,7 +5,7 @@ import AuthorBox from '../../components/AuthorBox.astro';
 import BookCard from '../../components/BookCard.astro';
 import site from '../../data/site.json';
 import { getCollection, render } from 'astro:content';
-import { slugOf, byDateDesc } from '../../lib/utils';
+import { slugOf, byDateDesc, safeUrl } from '../../lib/utils';
 export async function getStaticPaths(){
   const all = (await getCollection('books', ({data})=>!data.draft)).sort(byDateDesc);
   return all.map(item=>({ params:{ slug: slugOf(item) },
@@ -31,9 +31,9 @@ const facts = [['موضوع',d.subject||d.category],['ناشر',d.publisher],['�
         <div class="entry-content"><Content /></div>
         {facts.length>0 && <table class="fact-table">{facts.map(([k,v])=><tr><th>{k}</th><td>{v}</td></tr>)}</table>}
         <div class="hero-actions" style="justify-content:flex-start">
-          {d.pdfUrl && <a class="btn btn-gold" href={d.pdfUrl} target="_blank" rel="noopener">PDF پڑھیں / ڈاؤن لوڈ</a>}
-          {d.buyUrl && <a class="btn" href={d.buyUrl} target="_blank" rel="noopener">کتاب خریدیں</a>}
-          {!d.pdfUrl && !d.buyUrl && <a class="btn" href="/contact/">کتاب کے لیے رابطہ کریں</a>}
+          {safeUrl(d.pdfUrl) && <a class="btn btn-gold" href={safeUrl(d.pdfUrl)} target="_blank" rel="noopener noreferrer">PDF پڑھیں / ڈاؤن لوڈ</a>}
+          {safeUrl(d.buyUrl) && <a class="btn" href={safeUrl(d.buyUrl)} target="_blank" rel="noopener noreferrer">کتاب خریدیں</a>}
+          {!safeUrl(d.pdfUrl) && !safeUrl(d.buyUrl) && <a class="btn" href="/contact/">کتاب کے لیے رابطہ کریں</a>}
         </div>
         <AuthorBox /><ShareRow title={d.title} />
       </article>

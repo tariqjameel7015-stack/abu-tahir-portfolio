@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+import { safeUrl } from '../lib/utils';
 const key = site.web3formsAccessKey;
 ---
 <Base title="رابطہ">
@@ -13,10 +14,10 @@ const key = site.web3formsAccessKey;
       {site.email ? <p>ای میل: <a class="latin" href={`mailto:${site.email}`}>{site.email}</a></p> : <p>ای میل جلد شامل کیا جائے گا۔</p>}
       {site.phone && <p>فون: <span class="latin">{site.phone}</span></p>}
       <ul class="social-list">
-        {site.socials.facebook && <li><a href={site.socials.facebook}>Facebook</a></li>}
-        {site.socials.x && <li><a href={site.socials.x}>X</a></li>}
-        {site.socials.youtube && <li><a href={site.socials.youtube}>YouTube</a></li>}
-        {site.socials.whatsapp && <li><a href={site.socials.whatsapp}>WhatsApp</a></li>}
+        {safeUrl(site.socials.facebook) && <li><a href={safeUrl(site.socials.facebook)} rel="noopener noreferrer">Facebook</a></li>}
+        {safeUrl(site.socials.x) && <li><a href={safeUrl(site.socials.x)} rel="noopener noreferrer">X</a></li>}
+        {safeUrl(site.socials.youtube) && <li><a href={safeUrl(site.socials.youtube)} rel="noopener noreferrer">YouTube</a></li>}
+        {safeUrl(site.socials.whatsapp) && <li><a href={safeUrl(site.socials.whatsapp)} rel="noopener noreferrer">WhatsApp</a></li>}
       </ul>
     </div>
     <div class="contact-card">
@@ -26,9 +27,9 @@ const key = site.web3formsAccessKey;
         <input type="hidden" name="access_key" value={key} />
         <input type="hidden" name="subject" value="ویب سائٹ سے نیا پیغام" />
         <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" />
-        <div class="form-field"><label for="name">نام</label><input id="name" name="name" required /></div>
-        <div class="form-field"><label for="email">ای میل</label><input id="email" name="email" type="email" required dir="ltr" /></div>
-        <div class="form-field"><label for="message">پیغام</label><textarea id="message" name="message" rows="6" required></textarea></div>
+        <div class="form-field"><label for="name">نام</label><input id="name" name="name" required maxlength="100" autocomplete="name" /></div>
+        <div class="form-field"><label for="email">ای میل</label><input id="email" name="email" type="email" required maxlength="254" autocomplete="email" dir="ltr" /></div>
+        <div class="form-field"><label for="message">پیغام</label><textarea id="message" name="message" rows="6" required maxlength="5000"></textarea></div>
         <button class="btn" type="submit">پیغام بھیجیں</button>
       </form>) : (
       <div class="notice notice-error">رابطہ فارم ابھی فعال نہیں ہے۔ ای میل نظام لگنے کے بعد یہ فارم کام کرے گا۔ فی الحال اوپر دی گئی معلومات سے رابطہ کریں۔</div>)}

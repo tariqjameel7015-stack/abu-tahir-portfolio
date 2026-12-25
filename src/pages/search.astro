@@ -14,6 +14,7 @@ import Base from '../layouts/Base.astro';
     const params = new URLSearchParams(location.search);
     const input = document.getElementById('q'); input.value = params.get('q') || '';
     let index = [];
+    const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     fetch('/search.json').then(r=>r.json()).then(d=>{ index=d; run(); });
     function run(){
       const q = input.value.trim();
@@ -22,7 +23,7 @@ import Base from '../layouts/Base.astro';
       const hits = index.filter(i => (i.title+' '+i.excerpt+' '+i.category).includes(q));
       box.innerHTML = hits.length
         ? '<div class="list-rows">' + hits.map(i =>
-          `<article class="list-row"><h3><a href="${i.url}">${i.title}</a></h3><div class="row-excerpt"><p>${i.excerpt||''}</p></div><div class="row-meta"><span class="chip">${i.type}</span><span>${i.category||''}</span></div></article>`).join('') + '</div>'
+          `<article class="list-row"><h3><a href="${esc(i.url)}">${esc(i.title)}</a></h3><div class="row-excerpt"><p>${esc(i.excerpt)}</p></div><div class="row-meta"><span class="chip">${esc(i.type)}</span><span>${esc(i.category)}</span></div></article>`).join('') + '</div>'
         : '<div class="empty-state"><div class="empty-title">کوئی نتیجہ نہیں ملا</div><p>دوسرا لفظ لکھ کر تلاش کریں۔</p></div>';
     }
     document.getElementById('search-form').addEventListener('submit', e=>{ e.preventDefault(); run(); });
