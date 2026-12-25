@@ -4,9 +4,9 @@ backend:
   name: github
   repo: tariqjameel7015-stack/abu-tahir-portfolio
   branch: main
-  base_url: https://abu-tahir-portfolio.vercel.app
+  base_url: https://abu-tahir-portfolio-virid.vercel.app
   auth_endpoint: api/auth
-  site_domain: abu-tahir-portfolio.vercel.app
+  site_domain: abu-tahir-portfolio-virid.vercel.app
 local_backend: true
 publish_mode: editorial_workflow
 media_folder: "public/images/uploads"
