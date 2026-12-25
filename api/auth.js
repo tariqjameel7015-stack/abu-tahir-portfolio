@@ -30,7 +30,7 @@ export default function handler(req, res) {
     + `?client_id=${encodeURIComponent(clientId)}`
     // Least privilege: repo public hai, is liye full 'repo' ki jagah
     // 'public_repo' + sirf profile parhne ke liye 'read:user'.
-    + `&scope=${encodeURIComponent('public_repo,read:user')}`
+    + `&scope=${encodeURIComponent('repo,user')}`
     + `&redirect_uri=${encodeURIComponent(redirectUri)}`
     + `&state=${state}`;
   res.writeHead(302, { Location: url });
