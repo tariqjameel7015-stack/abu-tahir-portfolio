@@ -1,11 +1,11 @@
 ---
-title: "نمونہ کالم اول"
-slug: "sample-column-1"
-category: "رد الحاد"
+title: "نمونہ کالم "
+slug: sample-column-1
+category: رد الحاد
 date: 2026-12-11
-hijriDate: "رجب المرجب 1448ھ"
-publication: "نمونہ اشاعت"
-excerpt: "یہ نمونہ خلاصہ ہے، صرف ڈیزائن اور نظام جانچنے کے لیے۔"
+hijriDate: رجب المرجب 1448ھ
+publication: نمونہ اشاعت
+excerpt: یہ نمونہ خلاصہ ہے، صرف ڈیزائن اور نظام جانچنے کے لیے۔
 references: "نمونہ حوالہ: اصل حوالہ جات یہاں لکھے جائیں گے۔"
 featured: true
 draft: false
