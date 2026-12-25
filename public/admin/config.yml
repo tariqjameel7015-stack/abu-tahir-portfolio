@@ -15,69 +15,90 @@ locale: "ur"
 collections:
   - name: "columns"
     label: "کالمز"
+    label_singular: "کالم"
+    description: "نیا کالم شامل کرنے کے لیے اوپر New دبائیں۔ Save کے بعد Publish ضرور دبائیں۔"
+    summary: "{{title}} — {{category}} ({{date}})"
+    sortable_fields: ["date", "title", "category"]
+    view_filters:
+      - { label: "نمایاں کالم", field: "featured", pattern: true }
+      - { label: "مسودے", field: "draft", pattern: true }
     folder: "src/content/columns"
     create: true
     slug: "{{slug}}"
     extension: "md"
     format: "frontmatter"
     fields:
-      - { label: "عنوان", name: "title", widget: "string" }
-      - { label: "لنک نام (انگریزی، بغیر خالی جگہ)", name: "slug", widget: "string", required: false, hint: "مثال: new-column" }
-      - { label: "زمرہ", name: "category", widget: "string", default: "عمومی" }
-      - { label: "تاریخ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
-      - { label: "ہجری تاریخ", name: "hijriDate", widget: "string", required: false }
-      - { label: "کہاں شائع ہوا", name: "publication", widget: "string", required: false }
-      - { label: "خلاصہ (1-2 سطر)", name: "excerpt", widget: "text", required: false }
-      - { label: "تصویر", name: "image", widget: "image", required: false }
-      - { label: "حوالہ جات", name: "references", widget: "text", required: false }
-      - { label: "نمایاں", name: "featured", widget: "boolean", default: false }
-      - { label: "مسودہ (شائع نہ ہو)", name: "draft", widget: "boolean", default: false }
-      - { label: "مکمل متن", name: "body", widget: "markdown" }
+      - { label: "عنوان", name: "title", widget: "string", hint: "پورا عنوان اردو میں لکھیں، یہی سائٹ پر بڑا نظر آئے گا۔" }
+      - { label: "لنک نام (انگریزی، بغیر خالی جگہ)", name: "slug", widget: "string", required: false, hint: "لنک کا نام صرف انگریزی حروف میں، خالی جگہ کے بغیر، درمیان میں - لگائیں۔ مثال: new-column" }
+      - { label: "زمرہ", name: "category", widget: "string", default: "عمومی", hint: "موضوع لکھیں، جیسے: عقائد، اسلامی فکر، رد الحاد۔" }
+      - { label: "تاریخ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, hint: "شائع ہونے کی تاریخ چنیں۔" }
+      - { label: "ہجری تاریخ", name: "hijriDate", widget: "string", required: false, hint: "اختیاری۔ مثال: 15 رجب 1447ھ" }
+      - { label: "کہاں شائع ہوا", name: "publication", widget: "string", required: false, hint: "کس اخبار یا رسالے میں چھپا؟ اختیاری۔" }
+      - { label: "خلاصہ (1-2 سطر)", name: "excerpt", widget: "text", required: false, hint: "صرف 1-2 سطر کا خلاصہ، یہ فہرست میں نظر آئے گا۔" }
+      - { label: "تصویر", name: "image", widget: "image", required: false, hint: "اختیاری۔ چھوٹی تصویر جلد اپلوڈ ہوتی ہے۔" }
+      - { label: "حوالہ جات", name: "references", widget: "text", required: false, hint: "اختیاری۔ ہر حوالہ الگ سطر میں لکھیں۔" }
+      - { label: "نمایاں", name: "featured", widget: "boolean", default: false, hint: "آن کریں تو یہ مرکزی صفحے پر نمایاں نظر آئے گا۔" }
+      - { label: "مسودہ (شائع نہ ہو)", name: "draft", widget: "boolean", default: false, hint: "آن ہو تو سائٹ پر نظر نہیں آئے گا۔ شائع کرنے کے لیے بند رکھیں۔" }
+      - { label: "مکمل متن", name: "body", widget: "markdown", hint: "مکمل متن یہاں لکھیں یا پیسٹ کریں۔ عربی اقتباس الگ پیراگراف میں رکھیں۔" }
   - name: "articles"
     label: "تحقیقی مضامین"
+    label_singular: "مضمون"
+    description: "نیا مضمون شامل کرنے کے لیے اوپر New دبائیں۔ Save کے بعد Publish ضرور دبائیں۔"
+    summary: "{{title}} — {{category}} ({{date}})"
+    sortable_fields: ["date", "title", "category"]
+    view_filters:
+      - { label: "نمایاں مضامین", field: "featured", pattern: true }
+      - { label: "مسودے", field: "draft", pattern: true }
     folder: "src/content/articles"
     create: true
     slug: "{{slug}}"
     extension: "md"
     format: "frontmatter"
     fields:
-      - { label: "عنوان", name: "title", widget: "string" }
-      - { label: "لنک نام (انگریزی، بغیر خالی جگہ)", name: "slug", widget: "string", required: false, hint: "مثال: new-column" }
-      - { label: "زمرہ", name: "category", widget: "string", default: "عمومی" }
-      - { label: "تاریخ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
-      - { label: "ہجری تاریخ", name: "hijriDate", widget: "string", required: false }
-      - { label: "کہاں شائع ہوا", name: "publication", widget: "string", required: false }
-      - { label: "خلاصہ (1-2 سطر)", name: "excerpt", widget: "text", required: false }
-      - { label: "تصویر", name: "image", widget: "image", required: false }
-      - { label: "حوالہ جات", name: "references", widget: "text", required: false }
-      - { label: "نمایاں", name: "featured", widget: "boolean", default: false }
-      - { label: "مسودہ (شائع نہ ہو)", name: "draft", widget: "boolean", default: false }
-      - { label: "مکمل متن", name: "body", widget: "markdown" }
+      - { label: "عنوان", name: "title", widget: "string", hint: "پورا عنوان اردو میں لکھیں، یہی سائٹ پر بڑا نظر آئے گا۔" }
+      - { label: "لنک نام (انگریزی، بغیر خالی جگہ)", name: "slug", widget: "string", required: false, hint: "لنک کا نام صرف انگریزی حروف میں، خالی جگہ کے بغیر، درمیان میں - لگائیں۔ مثال: new-column" }
+      - { label: "زمرہ", name: "category", widget: "string", default: "عمومی", hint: "موضوع لکھیں، جیسے: عقائد، اسلامی فکر، رد الحاد۔" }
+      - { label: "تاریخ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, hint: "شائع ہونے کی تاریخ چنیں۔" }
+      - { label: "ہجری تاریخ", name: "hijriDate", widget: "string", required: false, hint: "اختیاری۔ مثال: 15 رجب 1447ھ" }
+      - { label: "کہاں شائع ہوا", name: "publication", widget: "string", required: false, hint: "کس اخبار یا رسالے میں چھپا؟ اختیاری۔" }
+      - { label: "خلاصہ (1-2 سطر)", name: "excerpt", widget: "text", required: false, hint: "صرف 1-2 سطر کا خلاصہ، یہ فہرست میں نظر آئے گا۔" }
+      - { label: "تصویر", name: "image", widget: "image", required: false, hint: "اختیاری۔ چھوٹی تصویر جلد اپلوڈ ہوتی ہے۔" }
+      - { label: "حوالہ جات", name: "references", widget: "text", required: false, hint: "اختیاری۔ ہر حوالہ الگ سطر میں لکھیں۔" }
+      - { label: "نمایاں", name: "featured", widget: "boolean", default: false, hint: "آن کریں تو یہ مرکزی صفحے پر نمایاں نظر آئے گا۔" }
+      - { label: "مسودہ (شائع نہ ہو)", name: "draft", widget: "boolean", default: false, hint: "آن ہو تو سائٹ پر نظر نہیں آئے گا۔ شائع کرنے کے لیے بند رکھیں۔" }
+      - { label: "مکمل متن", name: "body", widget: "markdown", hint: "مکمل متن یہاں لکھیں یا پیسٹ کریں۔ عربی اقتباس الگ پیراگراف میں رکھیں۔" }
   - name: "books"
-    label: "تصانیف"
+    label: "تصانیف (کتابیں)"
+    label_singular: "کتاب"
+    description: "نئی کتاب شامل کرنے کے لیے اوپر New دبائیں۔ سرورق کی تصویر چھوٹی رکھیں تاکہ جلد اپلوڈ ہو۔"
+    summary: "{{title}} — {{category}} ({{year}})"
+    sortable_fields: ["date", "title", "year"]
+    view_filters:
+      - { label: "نمایاں کتابیں", field: "featured", pattern: true }
+      - { label: "مسودے", field: "draft", pattern: true }
     folder: "src/content/books"
     create: true
     slug: "{{slug}}"
     extension: "md"
     format: "frontmatter"
     fields:
-      - { label: "کتاب کا نام", name: "title", widget: "string" }
-      - { label: "لنک نام (انگریزی)", name: "slug", widget: "string", required: false }
-      - { label: "ذیلی عنوان", name: "subtitle", widget: "string", required: false }
-      - { label: "موضوع / زمرہ", name: "category", widget: "string", default: "تصانیف" }
-      - { label: "ناشر", name: "publisher", widget: "string", required: false }
-      - { label: "سال اشاعت", name: "year", widget: "string", required: false }
-      - { label: "صفحات", name: "pages", widget: "string", required: false }
-      - { label: "دستیابی", name: "availability", widget: "string", required: false }
-      - { label: "قیمت", name: "price", widget: "string", required: false }
-      - { label: "سرورق تصویر", name: "cover", widget: "image", required: false }
-      - { label: "PDF لنک", name: "pdfUrl", widget: "string", required: false }
-      - { label: "خریدنے کا لنک", name: "buyUrl", widget: "string", required: false }
-      - { label: "خلاصہ", name: "excerpt", widget: "text", required: false }
-      - { label: "تاریخ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false }
-      - { label: "نمایاں", name: "featured", widget: "boolean", default: false }
-      - { label: "مسودہ (شائع نہ ہو)", name: "draft", widget: "boolean", default: false }
-      - { label: "کتاب کا تعارف", name: "body", widget: "markdown" }
+      - { label: "کتاب کا نام", name: "title", widget: "string", hint: "پورا عنوان اردو میں لکھیں، یہی سائٹ پر بڑا نظر آئے گا۔" }
+      - { label: "لنک نام (انگریزی)", name: "slug", widget: "string", required: false, hint: "لنک کا نام صرف انگریزی حروف میں، خالی جگہ کے بغیر۔ مثال: new-book" }
+      - { label: "ذیلی عنوان", name: "subtitle", widget: "string", required: false, hint: "اختیاری، اگر کتاب کا ذیلی عنوان ہو۔" }
+      - { label: "موضوع / زمرہ", name: "category", widget: "string", default: "تصانیف", hint: "کتاب کا موضوع لکھیں، جیسے: اسلامی فکر۔" }
+      - { label: "ناشر", name: "publisher", widget: "string", required: false, hint: "ناشر کا نام (اختیاری)۔" }
+      - { label: "سال اشاعت", name: "year", widget: "string", required: false, hint: "مثال: 2025" }
+      - { label: "صفحات", name: "pages", widget: "string", required: false, hint: "کل صفحات کی تعداد، مثال: 320" }
+      - { label: "دستیابی", name: "availability", widget: "string", required: false, hint: "مثال: دستیاب ہے / جلد آ رہی ہے" }
+      - { label: "قیمت", name: "price", widget: "string", required: false, hint: "مثال: 800 روپے" }
+      - { label: "سرورق تصویر", name: "cover", widget: "image", required: false, hint: "کتاب کے سرورق کی تصویر۔ چھوٹی تصویر جلد اپلوڈ ہوتی ہے۔" }
+      - { label: "PDF لنک", name: "pdfUrl", widget: "string", required: false, hint: "صرف تب لگائیں جب PDF دینے کی اجازت ہو۔ مکمل لنک https سے شروع ہو۔" }
+      - { label: "خریدنے کا لنک", name: "buyUrl", widget: "string", required: false, hint: "خریدنے کا مکمل لنک https سے شروع ہو (اختیاری)۔" }
+      - { label: "خلاصہ", name: "excerpt", widget: "text", required: false, hint: "صرف 1-2 سطر کا خلاصہ، یہ فہرست میں نظر آئے گا۔" }
+      - { label: "تاریخ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "کتاب شائع ہونے کی تاریخ (اختیاری)۔" }
+      - { label: "نمایاں", name: "featured", widget: "boolean", default: false, hint: "آن کریں تو یہ مرکزی صفحے پر نمایاں نظر آئے گا۔" }
+      - { label: "مسودہ (شائع نہ ہو)", name: "draft", widget: "boolean", default: false, hint: "آن ہو تو سائٹ پر نظر نہیں آئے گا۔ شائع کرنے کے لیے بند رکھیں۔" }
+      - { label: "کتاب کا تعارف", name: "body", widget: "markdown", hint: "مکمل متن یہاں لکھیں یا پیسٹ کریں۔ عربی اقتباس الگ پیراگراف میں رکھیں۔" }
   - name: "settings"
     label: "ویب سائٹ کی ترتیبات"
     files:
@@ -85,34 +106,34 @@ collections:
         label: "بنیادی معلومات"
         file: "src/data/site.json"
         fields:
-          - { label: "نام (اردو)", name: "nameUr", widget: "string" }
-          - { label: "نام (انگریزی)", name: "nameEn", widget: "string" }
-          - { label: "تعارفی جملہ", name: "tagline", widget: "string" }
-          - { label: "مرکزی صفحے کا متن", name: "heroText", widget: "text" }
-          - { label: "مصنف کا تعارف", name: "aboutText", widget: "text" }
-          - { label: "ای میل", name: "email", widget: "string", required: false }
-          - { label: "فون", name: "phone", widget: "string", required: false }
-          - { label: "مصنف کی تصویر", name: "authorPhoto", widget: "image", required: false }
-          - { label: "مرکزی تصویر", name: "heroImage", widget: "image", required: false }
-          - { label: "اعلان (خالی ہو تو بند)", name: "announcement", widget: "string", required: false }
+          - { label: "نام (اردو)", name: "nameUr", widget: "string", hint: "مصنف کا نام اردو میں۔" }
+          - { label: "نام (انگریزی)", name: "nameEn", widget: "string", hint: "مصنف کا نام انگریزی میں۔" }
+          - { label: "تعارفی جملہ", name: "tagline", widget: "string", hint: "نام کے نیچے آنے والا مختصر تعارفی جملہ۔" }
+          - { label: "مرکزی صفحے کا متن", name: "heroText", widget: "text", hint: "مرکزی صفحے کے بڑے حصے کا متن۔" }
+          - { label: "مصنف کا تعارف", name: "aboutText", widget: "text", hint: "تعارف والے صفحے کا مکمل متن۔" }
+          - { label: "ای میل", name: "email", widget: "string", required: false, hint: "رابطے کا ای میل (اختیاری)۔" }
+          - { label: "فون", name: "phone", widget: "string", required: false, hint: "صرف تب لکھیں جب نمبر سب کو دکھانا ہو۔" }
+          - { label: "مصنف کی تصویر", name: "authorPhoto", widget: "image", required: false, hint: "مصنف کی صاف پیشہ ورانہ تصویر۔" }
+          - { label: "مرکزی تصویر", name: "heroImage", widget: "image", required: false, hint: "مرکزی صفحے کی بڑی تصویر (اختیاری)۔" }
+          - { label: "اعلان (خالی ہو تو بند)", name: "announcement", widget: "string", required: false, hint: "اوپر نظر آنے والا اعلان۔ خالی چھوڑیں تو بند رہے گا۔" }
           - label: "سوشل لنکس"
             name: "socials"
             widget: "object"
             fields:
-              - { label: "Facebook", name: "facebook", widget: "string", required: false }
-              - { label: "X", name: "x", widget: "string", required: false }
-              - { label: "YouTube", name: "youtube", widget: "string", required: false }
-              - { label: "WhatsApp", name: "whatsapp", widget: "string", required: false }
+              - { label: "Facebook", name: "facebook", widget: "string", required: false, hint: "مکمل لنک https سے شروع ہو۔" }
+              - { label: "X", name: "x", widget: "string", required: false, hint: "مکمل لنک https سے شروع ہو۔" }
+              - { label: "YouTube", name: "youtube", widget: "string", required: false, hint: "مکمل لنک https سے شروع ہو۔" }
+              - { label: "WhatsApp", name: "whatsapp", widget: "string", required: false, hint: "صرف تب لکھیں جب نمبر سب کو دکھانا ہو۔" }
           - label: "نماز کے اوقات"
             name: "prayerTimes"
             widget: "object"
             fields:
-              - { label: "دکھائیں", name: "enabled", widget: "boolean", default: false }
-              - { label: "شہر", name: "city", widget: "string", required: false }
+              - { label: "دکھائیں", name: "enabled", widget: "boolean", default: false, hint: "آن کریں تو نماز کے اوقات سائٹ پر نظر آئیں گے۔" }
+              - { label: "شہر", name: "city", widget: "string", required: false, hint: "شہر کا نام، مثال: لاہور" }
               - { label: "فجر", name: "fajr", widget: "string", required: false }
               - { label: "ظہر", name: "dhuhr", widget: "string", required: false }
               - { label: "عصر", name: "asr", widget: "string", required: false }
               - { label: "مغرب", name: "maghrib", widget: "string", required: false }
               - { label: "عشاء", name: "isha", widget: "string", required: false }
-          - { label: "رابطہ فارم کلید (Web3Forms)", name: "web3formsAccessKey", widget: "string", required: false, hint: "خالی ہو تو فارم بند رہے گا" }
+          - { label: "رابطہ فارم کلید (Web3Forms)", name: "web3formsAccessKey", widget: "string", required: false, hint: "خالی ہو تو رابطہ فارم بند رہے گا۔ یہ کلید یہاں کبھی کسی کے ساتھ شیئر نہ کریں۔" }
           - { label: "تحقیقی موضوعات", name: "topics", widget: "list", field: { label: "موضوع", name: "topic", widget: "string" } }

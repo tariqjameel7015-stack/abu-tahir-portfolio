@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ur">
+<html lang="ur" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,12 +9,89 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: "Noto Nastaliq Urdu", serif; }
-    /* Nastaliq haroof card mein katne se bachayein */
-    [class*="EntryCard"] h2, [class*="card"] h2 { line-height: 2.1 !important; padding: 6px 0; overflow: visible !important; }
+    :root{--green:#06392a;--green2:#0a4632;--gold:#c2a14d;--mint:#e9f3eb;--bg:#f5f8f5;--ink:#0e241b;--muted:#5c6f64}
+    html{font-size:17px}
+    body{font-family:"Noto Nastaliq Urdu",serif!important;background:var(--bg)!important;color:var(--ink)}
+    /* بڑے، آسان بٹن */
+    button,a[class*="Button"],[class*="button"]{min-height:44px!important;font-family:inherit!important}
+    button{border-radius:10px!important}
+    /* لاگ اِن اسکرین */
+    [class*="LoginPage"],[class*="AuthenticationPage"]{background:linear-gradient(160deg,var(--green),var(--green2))!important}
+    [class*="LoginButton"],button[class*="Login"]{background:var(--gold)!important;color:#1c1607!important;font-size:1.15rem!important;font-weight:700!important;padding:14px 34px!important;border:0!important;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+    /* اوپر والی پٹی */
+    header,[class*="AppHeader"]{background:var(--green)!important;color:#fff!important;border-bottom:3px solid var(--gold)!important}
+    header a,header button,[class*="AppHeader"] a,[class*="AppHeader"] button{color:#fff!important}
+    /* سائیڈ مینو / کلیکشن کارڈ */
+    [class*="Sidebar"],[class*="CollectionMain"]{background:transparent!important}
+    [class*="EntryCard"],[class*="card"],[class*="Card"]{background:#fff!important;border:1px solid #dce8de!important;border-radius:14px!important;box-shadow:0 2px 10px rgba(6,57,42,.07)!important}
+    [class*="EntryCard"]:hover{border-color:var(--gold)!important}
+    [class*="EntryCard"] h2,[class*="card"] h2{line-height:2.1!important;padding:6px 0;overflow:visible!important;color:var(--green)!important}
+    /* فارم: لیبل بڑے، خانے صاف */
+    label,[class*="FieldLabel"]{font-size:1.05rem!important;font-weight:700!important;color:var(--green)!important;line-height:2!important}
+    input,textarea,select{font-family:inherit!important;font-size:1.05rem!important;line-height:1.9!important;border-radius:10px!important;padding:10px 14px!important}
+    input:focus,textarea:focus,select:focus{outline:3px solid rgba(194,161,77,.45)!important;border-color:var(--green2)!important}
+    [class*="hint"],[class*="Hint"]{color:var(--muted)!important;font-size:.92rem!important;line-height:1.9!important}
+    /* Save / Publish نمایاں */
+    [class*="SaveButton"],button[class*="publish"],[class*="PublishButton"]{background:var(--green2)!important;color:#fff!important;font-weight:700!important;padding:10px 26px!important}
+    /* مدد والا بینر */
+    #urdu-help{position:fixed;inset-inline:12px;bottom:12px;z-index:9999;background:#fff;border:2px solid var(--gold);border-radius:16px;box-shadow:0 8px 30px rgba(6,57,42,.25);padding:10px 18px 12px;direction:rtl;text-align:right;max-width:760px;margin-inline:auto}
+    #urdu-help h2{margin:0 0 2px;font-size:1.1rem;color:var(--green);line-height:2.2}
+    #urdu-help ol{margin:0;padding-inline-start:22px;line-height:2.3;font-size:.98rem}
+    #urdu-help .note{color:var(--muted);font-size:.9rem;line-height:2.2;padding-top:4px}
+    #urdu-help button{position:absolute;inset-inline-end:10px;top:8px;background:var(--mint);border:1px solid #dce8de;color:var(--green);width:36px;height:36px;min-height:36px!important;font-size:1rem;cursor:pointer}
+    #urdu-help.closed ol,#urdu-help.closed .note{display:none}
+    @media(max-width:640px){html{font-size:16px}#urdu-help{inset-inline:8px;bottom:8px;padding:8px 14px 10px}#urdu-help ol{font-size:.92rem;line-height:1.9}}
   </style>
 </head>
 <body>
+  <div id="urdu-help" role="note" aria-label="مدد">
+    <button type="button" id="urdu-help-toggle" aria-label="مدد بند یا کھولیں">−</button>
+    <h2>آسان طریقہ — قدم بہ قدم</h2>
+    <ol>
+      <li><b>Login with GitHub</b> (لاگ اِن) دبائیں، پھر <b>Authorize</b> (اجازت دیں) دبائیں۔</li>
+      <li>جو شامل کرنا ہے وہ چنیں: <b>کالمز</b>، <b>تحقیقی مضامین</b> یا <b>تصانیف</b> (کتابیں)۔</li>
+      <li><b>New</b> (نیا) دبائیں۔ عنوان اور مکمل متن لکھیں۔ ستارے (*) والے خانے لازمی ہیں، باقی خالی چھوڑ سکتے ہیں۔</li>
+      <li>لنک نام انگریزی میں لکھیں، خالی جگہ کے بغیر۔ مثال: <b>new-column</b></li>
+      <li>پہلے <b>Save</b> (محفوظ کریں) دبائیں۔ پھر اوپر <b>Publish</b> (شائع کریں) دبائیں اور <b>Publish now</b> منتخب کریں۔ صرف Save سے ویب سائٹ پر نہیں آئے گا۔</li>
+      <li>1–2 منٹ انتظار کریں، پھر ویب سائٹ کھول کر دیکھیں۔ نیا کالم یا کتاب نظر آئے گی۔</li>
+    </ol>
+    <div class="note">غلطی ہو جائے تو گھبرائیں نہیں: اسی چیز کو کھول کر درست کریں، پھر Save اور Publish دوبارہ دبائیں۔ تصویر چھوٹی رکھیں تاکہ جلد اپلوڈ ہو۔</div>
+  </div>
   <script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js" integrity="sha384-HwuwUUFG7xQ+KVx/w3JXTR0f8lFB70dK+z1dLpZcbwrE2d8r6b18AxDgX4iuUl12" crossorigin="anonymous"></script>
+  <script>
+    document.getElementById('urdu-help-toggle').addEventListener('click',function(){
+      var b=document.getElementById('urdu-help');b.classList.toggle('closed');
+      this.textContent=b.classList.contains('closed')?'+':'−';
+    });
+    /* سائٹ جیسی جھلک (Preview) — صرف دکھاوا، ڈیٹا پر اثر نہیں */
+    try{
+      if(window.CMS){
+        CMS.registerPreviewStyle(
+          'body{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;background:#f5f8f5;color:#0e241b;padding:28px;line-height:2.1}' +
+          '.pv{max-width:720px;margin:auto;background:#fff;border:1px solid #dce8de;border-top:4px solid #c2a14d;border-radius:14px;padding:30px}' +
+          '.pv h1{color:#06392a;line-height:2;text-align:center}.pv .meta{text-align:center;color:#6b7a70}' +
+          '.pv img{max-width:100%;border-radius:10px}.pv .ex{background:#e9f3eb;border-radius:10px;padding:10px 16px}',
+          {raw:true});
+        var Preview=createClass({render:function(){
+          var e=this.props.entry,g=function(k){return e.getIn(['data',k])||''};
+          var img=g('image')||g('cover');
+          return h('div',{className:'pv'},
+            h('h1',{},g('title')),
+            h('p',{className:'meta'},[g('category'),g('publication'),g('hijriDate')].filter(Boolean).join(' • ')),
+            img?h('img',{src:this.props.getAsset(img).toString()}):null,
+            g('excerpt')?h('p',{className:'ex'},g('excerpt')):null,
+            h('div',{},this.props.widgetFor('body')));
+        }});
+        ['columns','articles','books'].forEach(function(c){CMS.registerPreviewTemplate(c,Preview)});
+      }
+    }catch(err){/* preview na chale to panel phir bhi chale */}
+
+    /* انگریزی بٹنوں کے ساتھ اردو مطلب */
+    (function(){
+      var map={'New':'New (نیا)','Save':'Save (محفوظ کریں)','Publish':'Publish (شائع کریں)','Publish now':'Publish now (ابھی شائع کریں)','Login with GitHub':'Login with GitHub (لاگ اِن کریں)','Workflow':'Workflow (مسودے)','Media':'Media (تصاویر)','Contents':'Contents (مواد)'};
+      function fix(){document.querySelectorAll('button,a').forEach(function(el){var t=(el.textContent||'').trim();if(map[t])el.textContent=map[t];});}
+      new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix();
+    })();
+  </script>
 </body>
 </html>
