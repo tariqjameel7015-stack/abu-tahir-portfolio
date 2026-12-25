@@ -1,0 +1,7 @@
+---
+import site from '../data/site.json';
+---
+<div class="author-box">
+  {site.authorPhoto && <img src={site.authorPhoto} alt={site.nameUr} />}
+  <div><h3>{site.nameUr}</h3><p>{site.tagline}۔ {site.aboutText}</p></div>
+</div>

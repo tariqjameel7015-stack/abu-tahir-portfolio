@@ -1,0 +1,118 @@
+# Decap CMS — GitHub backend
+# Deploy ke baad base_url aur site_domain apne asal Vercel domain se badal dein.
+backend:
+  name: github
+  repo: tariqjameel7015-stack/abu-tahir-portfolio
+  branch: main
+  base_url: https://abu-tahir-portfolio.vercel.app
+  auth_endpoint: api/auth
+  site_domain: abu-tahir-portfolio.vercel.app
+local_backend: true
+publish_mode: editorial_workflow
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+locale: "ur"
+collections:
+  - name: "columns"
+    label: "کالمز"
+    folder: "src/content/columns"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "عنوان", name: "title", widget: "string" }
+      - { label: "لنک نام (انگریزی، بغیر خالی جگہ)", name: "slug", widget: "string", required: false, hint: "مثال: new-column" }
+      - { label: "زمرہ", name: "category", widget: "string", default: "عمومی" }
+      - { label: "تاریخ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "ہجری تاریخ", name: "hijriDate", widget: "string", required: false }
+      - { label: "کہاں شائع ہوا", name: "publication", widget: "string", required: false }
+      - { label: "خلاصہ (1-2 سطر)", name: "excerpt", widget: "text", required: false }
+      - { label: "تصویر", name: "image", widget: "image", required: false }
+      - { label: "حوالہ جات", name: "references", widget: "text", required: false }
+      - { label: "نمایاں", name: "featured", widget: "boolean", default: false }
+      - { label: "مسودہ (شائع نہ ہو)", name: "draft", widget: "boolean", default: false }
+      - { label: "مکمل متن", name: "body", widget: "markdown" }
+  - name: "articles"
+    label: "تحقیقی مضامین"
+    folder: "src/content/articles"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "عنوان", name: "title", widget: "string" }
+      - { label: "لنک نام (انگریزی، بغیر خالی جگہ)", name: "slug", widget: "string", required: false, hint: "مثال: new-column" }
+      - { label: "زمرہ", name: "category", widget: "string", default: "عمومی" }
+      - { label: "تاریخ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "ہجری تاریخ", name: "hijriDate", widget: "string", required: false }
+      - { label: "کہاں شائع ہوا", name: "publication", widget: "string", required: false }
+      - { label: "خلاصہ (1-2 سطر)", name: "excerpt", widget: "text", required: false }
+      - { label: "تصویر", name: "image", widget: "image", required: false }
+      - { label: "حوالہ جات", name: "references", widget: "text", required: false }
+      - { label: "نمایاں", name: "featured", widget: "boolean", default: false }
+      - { label: "مسودہ (شائع نہ ہو)", name: "draft", widget: "boolean", default: false }
+      - { label: "مکمل متن", name: "body", widget: "markdown" }
+  - name: "books"
+    label: "تصانیف"
+    folder: "src/content/books"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "کتاب کا نام", name: "title", widget: "string" }
+      - { label: "لنک نام (انگریزی)", name: "slug", widget: "string", required: false }
+      - { label: "ذیلی عنوان", name: "subtitle", widget: "string", required: false }
+      - { label: "موضوع / زمرہ", name: "category", widget: "string", default: "تصانیف" }
+      - { label: "ناشر", name: "publisher", widget: "string", required: false }
+      - { label: "سال اشاعت", name: "year", widget: "string", required: false }
+      - { label: "صفحات", name: "pages", widget: "string", required: false }
+      - { label: "دستیابی", name: "availability", widget: "string", required: false }
+      - { label: "قیمت", name: "price", widget: "string", required: false }
+      - { label: "سرورق تصویر", name: "cover", widget: "image", required: false }
+      - { label: "PDF لنک", name: "pdfUrl", widget: "string", required: false }
+      - { label: "خریدنے کا لنک", name: "buyUrl", widget: "string", required: false }
+      - { label: "خلاصہ", name: "excerpt", widget: "text", required: false }
+      - { label: "تاریخ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { label: "نمایاں", name: "featured", widget: "boolean", default: false }
+      - { label: "مسودہ (شائع نہ ہو)", name: "draft", widget: "boolean", default: false }
+      - { label: "کتاب کا تعارف", name: "body", widget: "markdown" }
+  - name: "settings"
+    label: "ویب سائٹ کی ترتیبات"
+    files:
+      - name: "site"
+        label: "بنیادی معلومات"
+        file: "src/data/site.json"
+        fields:
+          - { label: "نام (اردو)", name: "nameUr", widget: "string" }
+          - { label: "نام (انگریزی)", name: "nameEn", widget: "string" }
+          - { label: "تعارفی جملہ", name: "tagline", widget: "string" }
+          - { label: "مرکزی صفحے کا متن", name: "heroText", widget: "text" }
+          - { label: "مصنف کا تعارف", name: "aboutText", widget: "text" }
+          - { label: "ای میل", name: "email", widget: "string", required: false }
+          - { label: "فون", name: "phone", widget: "string", required: false }
+          - { label: "مصنف کی تصویر", name: "authorPhoto", widget: "image", required: false }
+          - { label: "مرکزی تصویر", name: "heroImage", widget: "image", required: false }
+          - { label: "اعلان (خالی ہو تو بند)", name: "announcement", widget: "string", required: false }
+          - label: "سوشل لنکس"
+            name: "socials"
+            widget: "object"
+            fields:
+              - { label: "Facebook", name: "facebook", widget: "string", required: false }
+              - { label: "X", name: "x", widget: "string", required: false }
+              - { label: "YouTube", name: "youtube", widget: "string", required: false }
+              - { label: "WhatsApp", name: "whatsapp", widget: "string", required: false }
+          - label: "نماز کے اوقات"
+            name: "prayerTimes"
+            widget: "object"
+            fields:
+              - { label: "دکھائیں", name: "enabled", widget: "boolean", default: false }
+              - { label: "شہر", name: "city", widget: "string", required: false }
+              - { label: "فجر", name: "fajr", widget: "string", required: false }
+              - { label: "ظہر", name: "dhuhr", widget: "string", required: false }
+              - { label: "عصر", name: "asr", widget: "string", required: false }
+              - { label: "مغرب", name: "maghrib", widget: "string", required: false }
+              - { label: "عشاء", name: "isha", widget: "string", required: false }
+          - { label: "رابطہ فارم کلید (Web3Forms)", name: "web3formsAccessKey", widget: "string", required: false, hint: "خالی ہو تو فارم بند رہے گا" }
+          - { label: "تحقیقی موضوعات", name: "topics", widget: "list", field: { label: "موضوع", name: "topic", widget: "string" } }

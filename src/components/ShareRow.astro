@@ -1,0 +1,17 @@
+---
+const { title } = Astro.props;
+const url = Astro.url.href; const enc = encodeURIComponent;
+---
+<div class="share-row">
+  <strong>اشتراک:</strong>
+  <a href={`https://wa.me/?text=${enc(title+' '+url)}`} target="_blank" rel="noopener">WhatsApp</a>
+  <a href={`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`} target="_blank" rel="noopener">Facebook</a>
+  <a href={`https://twitter.com/intent/tweet?text=${enc(title)}&url=${enc(url)}`} target="_blank" rel="noopener">X</a>
+  <button type="button" id="copy-link">لنک نقل کریں</button>
+  <button type="button" onclick="window.print()">پرنٹ / PDF</button>
+</div>
+<script is:inline>
+  document.getElementById('copy-link')?.addEventListener('click', async (e) => {
+    try { await navigator.clipboard.writeText(location.href); e.target.textContent = 'لنک نقل ہو گیا'; } catch(err) {}
+  });
+</script>

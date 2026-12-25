@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import ListRow from './ListRow.astro';
+import { categories } from '../lib/utils';
+const { title, items, base, page, totalPages } = Astro.props;
+const cats = categories(items);
+---
+<Base title={title}>
+  <section class="page-hero"><div class="container">
+    <div class="breadcrumbs"><a href="/">مرکزی صفحہ</a> » {title}</div><h1>{title}</h1>
+  </div></section>
+  <div class="container content-wrap">
+    <div class="archive-toolbar" id="cat-filter">
+      <button class="cat-chip is-active" data-cat="">تمام <span class="count">{items.length}</span></button>
+      {cats.map(c => <button class="cat-chip" data-cat={c.name}>{c.name} <span class="count">{c.count}</span></button>)}
+      <form class="search-form" action="/search/" method="get"><input type="search" name="q" placeholder="تلاش کریں…" aria-label="تلاش" /><button class="btn" type="submit">تلاش</button></form>
+    </div>
+    {items.length ? <div class="list-rows" id="archive-list">{items.map((item:any)=><ListRow item={item} base={base} />)}</div>
+      : <div class="empty-state"><div class="empty-title">جلد شامل کیا جائے گا</div><p>اس حصے میں ابھی مواد شامل نہیں کیا گیا۔</p></div>}
+    {totalPages > 1 && <nav class="pagination" aria-label="صفحات">
+      {Array.from({length:totalPages},(_,i)=>i+1).map(n => n===page
+        ? <span class="page-numbers current">{n}</span>
+        : <a class="page-numbers" href={n===1?base:`${base}page/${n}/`}>{n}</a>)}
+    </nav>}
+  </div>
+  <script is:inline>
+    document.querySelectorAll('#cat-filter .cat-chip').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('#cat-filter .cat-chip').forEach(b=>b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const cat = btn.dataset.cat;
+      document.querySelectorAll('#archive-list .list-row').forEach(row => {
+        row.style.display = (!cat || row.dataset.category === cat) ? '' : 'none';
+      });
+    }));
+  </script>
+</Base>

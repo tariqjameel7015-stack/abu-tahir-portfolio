@@ -1,0 +1,117 @@
+---
+import site from '../data/site.json';
+import '../styles/main.css';
+const { title, description, jsonLd, ogImage } = Astro.props;
+const pageTitle = title ? `${title} — ${site.nameUr}` : site.nameUr;
+const desc = description || site.heroText;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+const nav = [
+  ['/', 'مرکزی صفحہ'], ['/about/', 'مصنف کا تعارف'], ['/books/', 'تصانیف'],
+  ['/articles/', 'تحقیقی مضامین'], ['/columns/', 'کالمز'], ['/contact/', 'رابطہ'],
+];
+const personLd = { '@context':'https://schema.org','@type':'Person', name: site.nameEn, alternateName: site.nameUr, description: site.tagline, url: Astro.site?.href };
+---
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={canonical} />
+  {ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site).href} />}
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title={site.nameUr} href="/rss.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Gulzar&family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd || personLd)} />
+</head>
+<body>
+  <a class="skip-link" href="#main">مواد پر جائیں</a>
+  <div class="top-bar"><div class="container top-bar-inner">
+    <div class="top-date" id="top-date"></div>
+    <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <div class="top-links"><a href="/contact/">رابطہ</a></div>
+  </div></div>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-text" href="/" aria-label={site.nameUr}>
+        <span class="brand-name">{site.nameUr}</span>
+        <span class="brand-name-en">{site.nameEn}</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="مرکزی مینو">
+        <ul>{nav.map(([href,label]) => (
+          <li class={(href==='/' ? path==='/' : path.startsWith(href)) ? 'current-menu-item' : ''}>
+            <a href={href}>{label}</a>
+          </li>))}
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">مینیو</button>
+        <a class="search-toggle" href="/search/" aria-label="تلاش">
+          <svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="21" cy="21" r="13"/><line x1="31" y1="31" x2="43" y2="43"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+  {site.announcement && <div class="announcement">{site.announcement}</div>}
+  <main id="main"><slot /></main>
+  <section class="promo-strip"><div class="container promo-inner">
+    <div><h2>علمی رابطہ اور تصانیف</h2><p>کتابوں، مضامین اور کالمز کے بارے میں معلومات کے لیے رابطہ کریں۔</p></div>
+    <div class="promo-actions"><a class="btn btn-gold" href="/books/">تصانیف دیکھیں</a><a class="btn btn-outline" href="/contact/">رابطہ کریں</a></div>
+  </div></section>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand-name">{site.nameUr}</div>
+        <p>{site.tagline}</p><p class="latin">{site.nameEn}</p>
+      </div>
+      <div><h3>اہم صفحات</h3><ul class="footer-menu">{nav.slice(1).map(([href,label])=><li><a href={href}>{label}</a></li>)}</ul></div>
+      <div><h3>علمی حصے</h3><ul class="footer-menu"><li><a href="/books/">تصانیف</a></li><li><a href="/articles/">تحقیقی مضامین</a></li><li><a href="/columns/">کالمز</a></li></ul></div>
+      <div><h3>رابطہ</h3>
+        {site.email ? <p><a class="latin" href={`mailto:${site.email}`}>{site.email}</a></p> : <p>ای میل جلد شامل کیا جائے گا۔</p>}
+        <ul class="footer-menu">
+          {site.socials.facebook && <li><a href={site.socials.facebook}>Facebook</a></li>}
+          {site.socials.x && <li><a href={site.socials.x}>X</a></li>}
+          {site.socials.youtube && <li><a href={site.socials.youtube}>YouTube</a></li>}
+          {site.socials.whatsapp && <li><a href={site.socials.whatsapp}>WhatsApp</a></li>}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner">
+      <span>© {new Date().getFullYear()} {site.nameUr} — جملہ حقوق محفوظ ہیں۔</span>
+      <span>علمی و تحقیقی خدمات کا ڈیجیٹل پلیٹ فارم</span>
+    </div></div>
+  </footer>
+  <button class="back-to-top" id="back-to-top" aria-label="اوپر جائیں">↑</button>
+  <script is:inline>
+    // Hijri + Gregorian date
+    try {
+      const now = new Date();
+      const hijri = new Intl.DateTimeFormat('ur-PK-u-ca-islamic', { day:'numeric', month:'long', year:'numeric' }).format(now);
+      const greg = new Intl.DateTimeFormat('ur-PK', { day:'numeric', month:'long', year:'numeric' }).format(now);
+      document.getElementById('top-date').textContent = hijri + ' — ' + greg;
+    } catch(e) {}
+    const header = document.getElementById('site-header');
+    const topBtn = document.getElementById('back-to-top');
+    addEventListener('scroll', () => {
+      header.classList.toggle('is-shrunk', scrollY > 120);
+      topBtn.classList.toggle('is-visible', scrollY > 600);
+    }, { passive:true });
+    topBtn.addEventListener('click', () => scrollTo({ top:0, behavior:'smooth' }));
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('main-nav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+</body>
+</html>

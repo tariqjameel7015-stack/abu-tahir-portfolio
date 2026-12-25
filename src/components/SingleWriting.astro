@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import ShareRow from './ShareRow.astro';
+import AuthorBox from './AuthorBox.astro';
+import ListRow from './ListRow.astro';
+import site from '../data/site.json';
+import { slugOf, fmtDate } from '../lib/utils';
+const { item, base, label, prev, next, related, Content } = Astro.props; const d = item.data;
+const jsonLd = { '@context':'https://schema.org','@type':'Article', headline:d.title, description:d.excerpt||'', datePublished:d.date, author:{'@type':'Person',name:site.nameEn}, inLanguage:'ur' };
+---
+<Base title={d.title} description={d.excerpt} jsonLd={jsonLd} ogImage={d.image}>
+  <div class="container content-wrap">
+    <div class="breadcrumbs"><a href="/">مرکزی صفحہ</a> » <a href={base}>{label}</a> » {d.title}</div>
+    <article class="single-card">
+      <h1 class="single-title">{d.title}</h1>
+      <div class="single-meta">
+        {d.category && <span class="chip">{d.category}</span>}
+        <span>{site.nameUr}</span>
+        {d.date && <span>{fmtDate(d.date)}</span>}
+        {d.hijriDate && <span>{d.hijriDate}</span>}
+        {d.publication && <span>اشاعت: {d.publication}</span>}
+      </div>
+      {d.image && <img src={d.image} alt={d.title} style="border-radius:12px;margin:0 auto 1.4rem" />}
+      <div class="entry-content"><Content /></div>
+      {d.references && <div class="references"><h3>حوالہ جات</h3><p style="white-space:pre-line">{d.references}</p></div>}
+      <AuthorBox />
+      <ShareRow title={d.title} />
+    </article>
+    {(prev || next) && <nav class="prev-next">
+      {prev ? <a href={`${base}${slugOf(prev)}/`}><span class="label">پچھلا</span>{prev.data.title}</a> : <span></span>}
+      {next && <a href={`${base}${slugOf(next)}/`}><span class="label">اگلا</span>{next.data.title}</a>}
+    </nav>}
+    {related?.length > 0 && <div class="related-wrap">
+      <div class="section-head"><h2>متعلقہ تحریریں</h2></div>
+      <div class="list-rows">{related.map((r:any)=><ListRow item={r} base={base} />)}</div>
+    </div>}
+  </div>
+</Base>

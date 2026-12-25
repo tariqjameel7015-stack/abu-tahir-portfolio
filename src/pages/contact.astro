@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const key = site.web3formsAccessKey;
+---
+<Base title="رابطہ">
+  <section class="page-hero"><div class="container">
+    <div class="breadcrumbs"><a href="/">مرکزی صفحہ</a> » رابطہ</div><h1>رابطہ</h1>
+  </div></section>
+  <div class="container content-wrap"><div class="contact-grid">
+    <div class="contact-card">
+      <h2>رابطے کی معلومات</h2>
+      {site.email ? <p>ای میل: <a class="latin" href={`mailto:${site.email}`}>{site.email}</a></p> : <p>ای میل جلد شامل کیا جائے گا۔</p>}
+      {site.phone && <p>فون: <span class="latin">{site.phone}</span></p>}
+      <ul class="social-list">
+        {site.socials.facebook && <li><a href={site.socials.facebook}>Facebook</a></li>}
+        {site.socials.x && <li><a href={site.socials.x}>X</a></li>}
+        {site.socials.youtube && <li><a href={site.socials.youtube}>YouTube</a></li>}
+        {site.socials.whatsapp && <li><a href={site.socials.whatsapp}>WhatsApp</a></li>}
+      </ul>
+    </div>
+    <div class="contact-card">
+      <h2>پیغام بھیجیں</h2>
+      {key ? (
+      <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value={key} />
+        <input type="hidden" name="subject" value="ویب سائٹ سے نیا پیغام" />
+        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" />
+        <div class="form-field"><label for="name">نام</label><input id="name" name="name" required /></div>
+        <div class="form-field"><label for="email">ای میل</label><input id="email" name="email" type="email" required dir="ltr" /></div>
+        <div class="form-field"><label for="message">پیغام</label><textarea id="message" name="message" rows="6" required></textarea></div>
+        <button class="btn" type="submit">پیغام بھیجیں</button>
+      </form>) : (
+      <div class="notice notice-error">رابطہ فارم ابھی فعال نہیں ہے۔ ای میل نظام لگنے کے بعد یہ فارم کام کرے گا۔ فی الحال اوپر دی گئی معلومات سے رابطہ کریں۔</div>)}
+    </div>
+  </div></div>
+</Base>

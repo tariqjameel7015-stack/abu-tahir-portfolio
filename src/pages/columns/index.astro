@@ -1,0 +1,8 @@
+---
+import Archive from '../../components/Archive.astro';
+import { getCollection } from 'astro:content';
+import { byDateDesc, PAGE_SIZE } from '../../lib/utils';
+const all = (await getCollection('columns', ({data})=>!data.draft)).sort(byDateDesc);
+const totalPages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+---
+<Archive title="کالمز" items={all.slice(0,PAGE_SIZE)} base="/columns/" page={1} totalPages={totalPages} />

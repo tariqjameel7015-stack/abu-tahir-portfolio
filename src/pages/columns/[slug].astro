@@ -1,0 +1,16 @@
+---
+import SingleWriting from '../../components/SingleWriting.astro';
+import { getCollection, render } from 'astro:content';
+import { slugOf, byDateDesc } from '../../lib/utils';
+export async function getStaticPaths(){
+  const all = (await getCollection('columns', ({data})=>!data.draft)).sort(byDateDesc);
+  return all.map((item,idx)=>({
+    params:{ slug: slugOf(item) },
+    props:{ item, prev: all[idx+1]||null, next: all[idx-1]||null,
+      related: all.filter(x=>x.id!==item.id && x.data.category===item.data.category).slice(0,3) },
+  }));
+}
+const { item, prev, next, related } = Astro.props;
+const { Content } = await render(item);
+---
+<SingleWriting item={item} base="/columns/" label="کالمز" prev={prev} next={next} related={related} Content={Content} />

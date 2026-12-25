@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareRow from '../../components/ShareRow.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import BookCard from '../../components/BookCard.astro';
+import site from '../../data/site.json';
+import { getCollection, render } from 'astro:content';
+import { slugOf, byDateDesc } from '../../lib/utils';
+export async function getStaticPaths(){
+  const all = (await getCollection('books', ({data})=>!data.draft)).sort(byDateDesc);
+  return all.map(item=>({ params:{ slug: slugOf(item) },
+    props:{ item, related: all.filter(x=>x.id!==item.id && x.data.category===item.data.category).slice(0,3) } }));
+}
+const { item, related } = Astro.props; const d = item.data;
+const { Content } = await render(item);
+const jsonLd = { '@context':'https://schema.org','@type':'Book', name:d.title, author:{'@type':'Person',name:site.nameEn},
+  publisher: d.publisher||undefined, datePublished: d.year?String(d.year):undefined, numberOfPages: d.pages||undefined,
+  image: d.cover||undefined, description: d.excerpt||'' };
+const facts = [['موضوع',d.subject||d.category],['ناشر',d.publisher],['سال اشاعت',d.year],['صفحات',d.pages],['دستیابی',d.availability],['قیمت',d.price]].filter(([,v])=>v);
+---
+<Base title={d.title} description={d.excerpt} jsonLd={jsonLd} ogImage={d.cover}>
+  <div class="container content-wrap">
+    <div class="breadcrumbs"><a href="/">مرکزی صفحہ</a> » <a href="/books/">تصانیف</a> » {d.title}</div>
+    <div class="single-layout">
+      <div>{d.cover ? <img class="book-cover-large" src={d.cover} alt={d.title} />
+        : <div class="book-cover-placeholder">{d.title}</div>}</div>
+      <article class="single-card" style="margin:0;max-width:none">
+        <h1 class="single-title">{d.title}</h1>
+        {d.subtitle && <p class="center">{d.subtitle}</p>}
+        <div class="single-meta"><span>{site.nameUr}</span>{d.category && <span class="chip">{d.category}</span>}</div>
+        <div class="entry-content"><Content /></div>
+        {facts.length>0 && <table class="fact-table">{facts.map(([k,v])=><tr><th>{k}</th><td>{v}</td></tr>)}</table>}
+        <div class="hero-actions" style="justify-content:flex-start">
+          {d.pdfUrl && <a class="btn btn-gold" href={d.pdfUrl} target="_blank" rel="noopener">PDF پڑھیں / ڈاؤن لوڈ</a>}
+          {d.buyUrl && <a class="btn" href={d.buyUrl} target="_blank" rel="noopener">کتاب خریدیں</a>}
+          {!d.pdfUrl && !d.buyUrl && <a class="btn" href="/contact/">کتاب کے لیے رابطہ کریں</a>}
+        </div>
+        <AuthorBox /><ShareRow title={d.title} />
+      </article>
+    </div>
+    {related.length>0 && <div style="margin-top:2.6rem">
+      <div class="section-head"><h2>متعلقہ تصانیف</h2></div>
+      <div class="grid">{related.map((b:any)=><BookCard book={b} />)}</div>
+    </div>}
+  </div>
+</Base>

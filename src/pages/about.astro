@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import site from '../data/site.json';
+---
+<Base title="مصنف کا تعارف" description={site.aboutText}>
+  <section class="page-hero"><div class="container">
+    <div class="breadcrumbs"><a href="/">مرکزی صفحہ</a> » مصنف کا تعارف</div><h1>مصنف کا تعارف</h1>
+  </div></section>
+  <div class="container content-wrap">
+    <article class="single-card">
+      <h2 class="single-title">{site.nameUr}</h2>
+      <div class="single-meta"><span>{site.tagline}</span><span class="latin">{site.nameEn}</span></div>
+      {site.authorPhoto && <img src={site.authorPhoto} alt={site.nameUr} style="border-radius:16px;margin:0 auto 1.4rem;max-height:420px;object-fit:cover" />}
+      <div class="entry-content"><p>{site.aboutText}</p>
+      <h2>تحقیقی موضوعات</h2>
+      <ul>{site.topics.map(t=><li>{t}</li>)}</ul></div>
+      <AuthorBox />
+    </article>
+  </div>
+</Base>

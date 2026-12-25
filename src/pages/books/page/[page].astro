@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BookCard from '../../../components/BookCard.astro';
+import { getCollection } from 'astro:content';
+import { byDateDesc, PAGE_SIZE } from '../../../lib/utils';
+export async function getStaticPaths(){
+  const all = (await getCollection('books', ({data})=>!data.draft)).sort(byDateDesc);
+  const totalPages = Math.ceil(all.length / PAGE_SIZE);
+  return Array.from({length: Math.max(0,totalPages-1)}, (_,i)=>{
+    const page=i+2;
+    return { params:{page:String(page)}, props:{ items: all.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE), page, totalPages } };
+  });
+}
+const { items, page, totalPages } = Astro.props;
+---
+<Base title="تصانیف">
+  <section class="page-hero"><div class="container"><h1>تصانیف</h1></div></section>
+  <div class="container content-wrap">
+    <div class="grid">{items.map((book:any)=><BookCard book={book} />)}</div>
+    <nav class="pagination">{Array.from({length:totalPages},(_,i)=>i+1).map(n=> n===page
+      ? <span class="page-numbers current">{n}</span>
+      : <a class="page-numbers" href={n===1?'/books/':`/books/page/${n}/`}>{n}</a>)}</nav>
+  </div>
+</Base>

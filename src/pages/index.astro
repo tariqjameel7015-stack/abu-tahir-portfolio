@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import BookCard from '../components/BookCard.astro';
+import ListRow from '../components/ListRow.astro';
+import site from '../data/site.json';
+import { getCollection } from 'astro:content';
+import { byDateDesc } from '../lib/utils';
+const books = (await getCollection('books', ({data})=>!data.draft)).sort(byDateDesc).slice(0,3);
+const articles = (await getCollection('articles', ({data})=>!data.draft)).sort(byDateDesc).slice(0,6);
+const columns = (await getCollection('columns', ({data})=>!data.draft)).sort(byDateDesc).slice(0,6);
+const icons = {
+  user:'<circle cx="32" cy="20" r="10"/><path d="M12 54c4-11 12-16 20-16s16 5 20 16"/>',
+  book:'<path d="M32 16c-6-5-14-6-22-4v38c8-2 16-1 22 4 6-5 14-6 22-4V12c-8-2-16-1-22 4z"/><path d="M32 16v38"/>',
+  doc:'<path d="M18 8h20l10 10v38H18z"/><path d="M38 8v10h10M25 30h16M25 39h16M25 48h10"/>',
+  pen:'<path d="M14 50l4-14L44 10l10 10-26 26z"/><path d="M38 16l10 10"/>',
+  compass:'<circle cx="32" cy="32" r="24"/><path d="M42 22l-6 16-14 4 6-16z"/>',
+  mail:'<rect x="8" y="16" width="48" height="32" rx="4"/><path d="M10 20l22 16 22-16"/>',
+};
+const cards = [
+  ['/about/','مصنف کا تعارف','علمی و تعلیمی سوانح اور تحقیقی تجربہ',icons.user],
+  ['/books/','تصانیف','کتابیں، سرورق اور تفصیلات',icons.book],
+  ['/articles/','تحقیقی مضامین','علمی و فکری تحقیقات',icons.doc],
+  ['/columns/','کالمز','اخبارات و رسائل میں شائع شدہ کالم',icons.pen],
+  ['/articles/','تحقیقی موضوعات','رد الحاد، عقائد اور عصری مسائل',icons.compass],
+  ['/contact/','رابطہ','پیغام اور معلومات کے لیے',icons.mail],
+];
+const p = site.prayerTimes;
+---
+<Base>
+  <section class:list={['hero', site.heroImage && 'has-image']} style={site.heroImage ? `background-image:url(${site.heroImage})` : undefined}>
+    <div class="container hero-inner">
+      <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <p class="eyebrow">{site.tagline}</p>
+      <h1>{site.nameUr}</h1>
+      <div class="name-en">{site.nameEn}</div>
+      {site.authorPhoto && <img class="hero-photo" src={site.authorPhoto} alt={site.nameUr} />}
+      <p class="hero-text">{site.heroText}</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/books/">تصانیف دیکھیں</a>
+        <a class="btn btn-outline" href="/about/">مصنف کا تعارف</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="container">
+    <div class="icon-grid">
+      {cards.map(([href,title,sub,icon]) => (
+        <a class="icon-card" href={href}>
+          <svg viewBox="0 0 64 64" aria-hidden="true" set:html={icon} />
+          <h3>{title}</h3><p>{sub}</p>
+        </a>))}
+    </div>
+  </div></section>
+
+  <section class="section section-alt"><div class="container">
+    <div class="section-head"><h2>نمایاں تصانیف</h2><a class="more" href="/books/">تمام کتابیں ←</a></div>
+    {books.length ? <div class="grid">{books.map(book=><BookCard book={book} />)}</div>
+      : <div class="empty-state"><div class="empty-title">جلد شامل کیا جائے گا</div></div>}
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="section-head"><h2>تازہ تحریریں</h2></div>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="articles">تحقیقی مضامین</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="columns">کالمز</button>
+    </div>
+    <div id="tab-articles">
+      {articles.length ? <div class="list-rows editorial">{articles.map(item=><ListRow item={item} base="/articles/" />)}</div>
+        : <div class="empty-state"><div class="empty-title">جلد شامل کیا جائے گا</div></div>}
+      <p class="center" style="margin-top:1.6rem"><a class="btn" href="/articles/">تمام مضامین</a></p>
+    </div>
+    <div id="tab-columns" hidden>
+      {columns.length ? <div class="list-rows editorial">{columns.map(item=><ListRow item={item} base="/columns/" />)}</div>
+        : <div class="empty-state"><div class="empty-title">جلد شامل کیا جائے گا</div></div>}
+      <p class="center" style="margin-top:1.6rem"><a class="btn" href="/columns/">تمام کالمز</a></p>
+    </div>
+  </div></section>
+
+  <section class="section section-alt"><div class="container">
+    <div class="section-head"><h2>اہم تحقیقی موضوعات</h2></div>
+    <div class="topics">{site.topics.map(t=><a href="/articles/">{t}</a>)}</div>
+    {p.enabled && <div style="margin-top:2.6rem"><div class="prayer-card">
+      <h3>نماز کے اوقات</h3>{p.city && <p class="prayer-city">{p.city}</p>}
+      <table class="prayer-table">
+        <tr><td>فجر</td><td class="time">{p.fajr}</td></tr>
+        <tr><td>ظہر</td><td class="time">{p.dhuhr}</td></tr>
+        <tr><td>عصر</td><td class="time">{p.asr}</td></tr>
+        <tr><td>مغرب</td><td class="time">{p.maghrib}</td></tr>
+        <tr><td>عشاء</td><td class="time">{p.isha}</td></tr>
+      </table>
+    </div></div>}
+  </div></section>
+  <script is:inline>
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b=>b.setAttribute('aria-selected','false'));
+      btn.setAttribute('aria-selected','true');
+      document.getElementById('tab-articles').hidden = btn.dataset.tab !== 'articles';
+      document.getElementById('tab-columns').hidden = btn.dataset.tab !== 'columns';
+    }));
+  </script>
+</Base>

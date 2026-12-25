@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="تلاش">
+  <section class="page-hero"><div class="container"><h1>تلاش</h1><p>کتاب، مضمون یا کالم تلاش کریں</p></div></section>
+  <div class="container content-wrap">
+    <form class="search-form" id="search-form" style="margin-inline:auto">
+      <input type="search" id="q" placeholder="لفظ لکھیں…" aria-label="تلاش" />
+      <button class="btn" type="submit">تلاش</button>
+    </form>
+    <div id="results" style="margin-top:2rem"></div>
+  </div>
+  <script is:inline>
+    const params = new URLSearchParams(location.search);
+    const input = document.getElementById('q'); input.value = params.get('q') || '';
+    let index = [];
+    fetch('/search.json').then(r=>r.json()).then(d=>{ index=d; run(); });
+    function run(){
+      const q = input.value.trim();
+      const box = document.getElementById('results');
+      if(!q){ box.innerHTML=''; return; }
+      const hits = index.filter(i => (i.title+' '+i.excerpt+' '+i.category).includes(q));
+      box.innerHTML = hits.length
+        ? '<div class="list-rows">' + hits.map(i =>
+          `<article class="list-row"><h3><a href="${i.url}">${i.title}</a></h3><div class="row-excerpt"><p>${i.excerpt||''}</p></div><div class="row-meta"><span class="chip">${i.type}</span><span>${i.category||''}</span></div></article>`).join('') + '</div>'
+        : '<div class="empty-state"><div class="empty-title">کوئی نتیجہ نہیں ملا</div><p>دوسرا لفظ لکھ کر تلاش کریں۔</p></div>';
+    }
+    document.getElementById('search-form').addEventListener('submit', e=>{ e.preventDefault(); run(); });
+    input.addEventListener('input', run);
+  </script>
+</Base>

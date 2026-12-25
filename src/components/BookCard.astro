@@ -1,0 +1,15 @@
+---
+import { slugOf } from '../lib/utils';
+const { book } = Astro.props; const d = book.data;
+---
+<article class="card">
+  <a class="card-media" href={`/books/${slugOf(book)}/`}>
+    {d.cover ? <img src={d.cover} alt={d.title} loading="lazy" /> : <span class="media-placeholder">{d.title}</span>}
+  </a>
+  <div class="card-body">
+    {d.category && <span class="chip">{d.category}</span>}
+    <h3><a href={`/books/${slugOf(book)}/`}>{d.title}</a></h3>
+    {d.excerpt && <div class="card-excerpt"><p>{d.excerpt}</p></div>}
+    <div class="card-foot card-meta">{d.year && <span class="latin">{d.year}</span>}<a href={`/books/${slugOf(book)}/`}>تفصیل دیکھیں ←</a></div>
+  </div>
+</article>

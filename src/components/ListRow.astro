@@ -1,0 +1,17 @@
+---
+import site from '../data/site.json';
+import { slugOf, fmtDate } from '../lib/utils';
+const { item, base } = Astro.props; const d = item.data;
+---
+<article class="list-row" data-category={d.category}>
+  <h3><a href={`${base}${slugOf(item)}/`}>{d.title}</a></h3>
+  {d.excerpt && <div class="row-excerpt"><p>{d.excerpt}</p></div>}
+  <div class="row-meta">
+    {d.category && <span class="chip">{d.category}</span>}
+    {d.date && <span>{fmtDate(d.date)}</span>}
+    {d.hijriDate && <span>{d.hijriDate}</span>}
+    {d.publication && <span>اشاعت: {d.publication}</span>}
+    <span>{site.nameUr}</span>
+    <a class="detail-pill" href={`${base}${slugOf(item)}/`}>تفصیل ←</a>
+  </div>
+</article>

@@ -1,0 +1,15 @@
+---
+import Archive from '../../../components/Archive.astro';
+import { getCollection } from 'astro:content';
+import { byDateDesc, PAGE_SIZE } from '../../../lib/utils';
+export async function getStaticPaths(){
+  const all = (await getCollection('articles', ({data})=>!data.draft)).sort(byDateDesc);
+  const totalPages = Math.ceil(all.length / PAGE_SIZE);
+  return Array.from({length: Math.max(0,totalPages-1)}, (_,i)=>{
+    const page = i+2;
+    return { params:{page:String(page)}, props:{ items: all.slice((page-1)*PAGE_SIZE, page*PAGE_SIZE), page, totalPages } };
+  });
+}
+const { items, page, totalPages } = Astro.props;
+---
+<Archive title="تحقیقی مضامین" items={items} base="/articles/" page={page} totalPages={totalPages} />
