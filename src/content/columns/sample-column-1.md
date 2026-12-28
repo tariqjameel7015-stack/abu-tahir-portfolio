@@ -1,5 +1,5 @@
 ---
-title: "نمونہ کالم "
+title: نمونہ کالم asfasdf
 slug: sample-column-1
 category: رد الحاد
 date: 2026-12-11
